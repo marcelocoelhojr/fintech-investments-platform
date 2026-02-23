@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+      routes:
+        - id: auth-service
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/auth/**
+
+        - id: investment-service
+          uri: http://investment-service:8082
+          predicates:
+            - Path=/investments/**
+
+        - id: simulation-service
+          uri: http://investment-service:8082
+          predicates:
+            - Path=/simulation/**
+
+        - id: websocket-service
+          uri: http://investment-service:8082
+          predicates:
+            - Path=/ws/**
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+
+app:
+  jwt:
+    secret: MinhaSenhaJwtSuperSecreta123456789012345678901234567890

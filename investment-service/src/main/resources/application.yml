@@ -1,0 +1,38 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: investment-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5434/investments_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  brapi:
+    base-url: https://brapi.dev/api
+    token: ""
+
+  coingecko:
+    base-url: https://api.coingecko.com/api/v3
+
+  scheduler:
+    price-update-ms: 300000

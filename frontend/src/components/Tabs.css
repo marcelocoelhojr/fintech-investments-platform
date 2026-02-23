@@ -1,0 +1,28 @@
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.tabs__btn {
+  padding: 10px 24px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tabs__btn:hover {
+  color: #1e40af;
+}
+
+.tabs__btn--active {
+  color: #1e40af;
+  border-bottom-color: #1e40af;
+}

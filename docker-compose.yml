@@ -1,0 +1,94 @@
+version: '3.8'
+
+services:
+  # ---- Databases ----
+  postgres-auth:
+    image: postgres:16
+    container_name: auth-db
+    environment:
+      POSTGRES_DB: users_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - auth_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgres-investments:
+    image: postgres:16
+    container_name: investments-db
+    environment:
+      POSTGRES_DB: investments_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - investments_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ---- Microservices ----
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-auth:5432/users_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      APP_JWT_SECRET: MinhaSenhaJwtSuperSecreta123456789012345678901234567890
+    depends_on:
+      postgres-auth:
+        condition: service_healthy
+
+  investment-service:
+    build: ./investment-service
+    container_name: investment-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-investments:5432/investments_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      APP_SCHEDULER_PRICE_UPDATE_MS: 300000
+    depends_on:
+      postgres-investments:
+        condition: service_healthy
+
+  # ---- API Gateway ----
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      APP_JWT_SECRET: MinhaSenhaJwtSuperSecreta123456789012345678901234567890
+    depends_on:
+      - auth-service
+      - investment-service
+
+  # ---- Frontend ----
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+    container_name: investments-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+
+volumes:
+  auth_data:
+  investments_data:

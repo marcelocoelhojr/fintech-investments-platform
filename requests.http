@@ -1,0 +1,207 @@
+### ========================================
+### API de Carteira de Investimentos
+### ========================================
+
+### --- AUTENTICAÇÃO ---
+
+### Registrar novo usuário
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "email": "admin@invest.com",
+  "password": "123456"
+}
+
+### Login (copie o token da resposta para usar nos requests abaixo)
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### --- CADASTRAR ATIVOS ---
+### (Substitua <TOKEN> pelo JWT retornado no login)
+
+### Cadastrar ação (BBAS3)
+POST http://localhost:8080/investments
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "type": "ACAO",
+  "symbol": "BBAS3",
+  "quantity": 100,
+  "purchasePrice": 19.68,
+  "purchaseDate": "2025-07-31"
+}
+
+### Cadastrar ação (PETR4)
+POST http://localhost:8080/investments
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "type": "ACAO",
+  "symbol": "PETR4",
+  "quantity": 200,
+  "purchasePrice": 38.50,
+  "purchaseDate": "2025-06-15"
+}
+
+### Cadastrar criptomoeda (BTC)
+POST http://localhost:8080/investments
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "type": "CRIPTO",
+  "symbol": "BTC",
+  "quantity": 1,
+  "purchasePrice": 350000.00,
+  "purchaseDate": "2025-01-10"
+}
+
+### Cadastrar fundo de investimento
+POST http://localhost:8080/investments
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "type": "FUNDO",
+  "symbol": "XPML11",
+  "quantity": 50,
+  "purchasePrice": 120.00,
+  "purchaseDate": "2025-03-20"
+}
+
+### Cadastrar renda fixa (Tesouro Selic)
+POST http://localhost:8080/investments
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "type": "RENDA_FIXA",
+  "symbol": "TESOURO-SELIC-2029",
+  "quantity": 10,
+  "purchasePrice": 1000.00,
+  "purchaseDate": "2025-05-01"
+}
+
+### --- LISTAR ATIVOS ---
+
+### Listar todos os ativos
+GET http://localhost:8080/investments
+Authorization: Bearer <TOKEN>
+
+### Filtrar ativos por tipo (ACAO)
+GET http://localhost:8080/investments?type=ACAO
+Authorization: Bearer <TOKEN>
+
+### Filtrar ativos por tipo (CRIPTO)
+GET http://localhost:8080/investments?type=CRIPTO
+Authorization: Bearer <TOKEN>
+
+### Filtrar ativos por tipo (FUNDO)
+GET http://localhost:8080/investments?type=FUNDO
+Authorization: Bearer <TOKEN>
+
+### Filtrar ativos por tipo (RENDA_FIXA)
+GET http://localhost:8080/investments?type=RENDA_FIXA
+Authorization: Bearer <TOKEN>
+
+### --- BUSCAR POR ID ---
+
+### Buscar ativo por ID (altere o ID conforme necessário)
+GET http://localhost:8080/investments/1
+Authorization: Bearer <TOKEN>
+
+### --- ATUALIZAR ATIVO ---
+
+### Atualizar ativo (altere o ID conforme necessário)
+PUT http://localhost:8080/investments/1
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "type": "ACAO",
+  "symbol": "BBAS3",
+  "quantity": 150,
+  "purchasePrice": 19.68,
+  "purchaseDate": "2025-07-31"
+}
+
+### --- ATUALIZAR PREÇO DE MERCADO (simulação) ---
+
+### Atualizar preço de mercado do ativo 1
+PATCH http://localhost:8080/investments/1/market-price
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "currentMarketPrice": 25.40
+}
+
+### Atualizar preço de mercado do ativo 2
+PATCH http://localhost:8080/investments/2/market-price
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "currentMarketPrice": 42.10
+}
+
+### Atualizar preço de mercado do ativo 3 (BTC)
+PATCH http://localhost:8080/investments/3/market-price
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "currentMarketPrice": 400000.00
+}
+
+### --- RESUMO DA CARTEIRA ---
+
+### Obter resumo consolidado
+GET http://localhost:8080/investments/summary
+Authorization: Bearer <TOKEN>
+
+### --- REMOVER ATIVO ---
+
+### Remover ativo (altere o ID conforme necessário)
+DELETE http://localhost:8080/investments/5
+Authorization: Bearer <TOKEN>
+
+### --- VALIDAÇÃO (testes de erro) ---
+
+### Cadastrar ativo com dados inválidos (quantidade negativa)
+POST http://localhost:8080/investments
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "type": "ACAO",
+  "symbol": "VALE3",
+  "quantity": -10,
+  "purchasePrice": 65.00,
+  "purchaseDate": "2025-08-01"
+}
+
+### Cadastrar ativo sem campos obrigatórios
+POST http://localhost:8080/investments
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "type": "ACAO"
+}
+
+### Buscar ativo inexistente
+GET http://localhost:8080/investments/999
+Authorization: Bearer <TOKEN>
+
+### Request sem autenticação (deve retornar 403)
+GET http://localhost:8080/investments

@@ -1,0 +1,77 @@
+.inv-list__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.inv-list__filter {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  color: #334155;
+}
+
+.inv-list__empty {
+  text-align: center;
+  color: #64748b;
+  padding: 40px;
+}
+
+.inv-list__table-wrapper {
+  overflow-x: auto;
+}
+
+.inv-list__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.inv-list__table th,
+.inv-list__table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.inv-list__table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inv-list__table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.inv-list__symbol {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.inv-list__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.positive {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.negative {
+  color: #dc2626;
+  font-weight: 600;
+}
